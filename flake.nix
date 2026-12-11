@@ -22,7 +22,7 @@
       flake = false;
     };
     knots-blake-src = {
-      url = "https://test.bitcoinknots.org/~luke-jr/programs/bitcoin/files/bitcoin-knots/29.x/29.4.1.knots20260508/test/rc5/bitcoin-29.4.1.knots20260508rc5-x86_64-linux-gnu.tar.gz";
+      url = "https://bitcoinknots.org/files/29.x/29.5.1.knots20260508/bitcoin-29.5.1.knots20260508-x86_64-linux-gnu.tar.gz";
       flake = false;
     };
     electrs-blake-src = {
@@ -79,7 +79,7 @@
 
       bitcoind-knots-blake = pkgs.stdenv.mkDerivation {
         pname = "bitcoind-knots-blake";
-        version = "29.4.1.knots20260508rc5";
+        version = "29.5.1.knots20260508";
         src = knots-blake-src;
         nativeBuildInputs = [ pkgs.autoPatchelfHook ];
         buildInputs = [ pkgs.stdenv.cc.cc pkgs.zlib ];

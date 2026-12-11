@@ -54,14 +54,14 @@
     "knots-blake-src": {
       "flake": false,
       "locked": {
-        "lastModified": 1788214395,
-        "narHash": "sha256-GZuH5PbojzlZqkGRw41VPYETQdVJiPyOYIWts2LSShk=",
+        "lastModified": 1795286381,
+        "narHash": "sha256-70/CdAB57l4GgrphBsFAWLroHBU4ANJfQ2xiGAHsM3s=",
         "type": "tarball",
-        "url": "https://test.bitcoinknots.org/~luke-jr/programs/bitcoin/files/bitcoin-knots/29.x/29.4.1.knots20260508/test/rc5/bitcoin-29.4.1.knots20260508rc5-x86_64-linux-gnu.tar.gz"
+        "url": "https://bitcoinknots.org/files/29.x/29.5.1.knots20260508/bitcoin-29.5.1.knots20260508-x86_64-linux-gnu.tar.gz"
       },
       "original": {
         "type": "tarball",
-        "url": "https://test.bitcoinknots.org/~luke-jr/programs/bitcoin/files/bitcoin-knots/29.x/29.4.1.knots20260508/test/rc5/bitcoin-29.4.1.knots20260508rc5-x86_64-linux-gnu.tar.gz"
+        "url": "https://bitcoinknots.org/files/29.x/29.5.1.knots20260508/bitcoin-29.5.1.knots20260508-x86_64-linux-gnu.tar.gz"
       }
     },
     "knots-prerdts-src": {
