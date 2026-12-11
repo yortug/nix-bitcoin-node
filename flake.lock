@@ -17,6 +17,23 @@
         "url": "https://github.com/yortug/datum_gateway.git"
       }
     },
+    "electrs-blake-src": {
+      "flake": false,
+      "locked": {
+        "lastModified": 1788113195,
+        "narHash": "sha256-FA/atwjhu9KlNX0mELUb/MeYzAYPr+z1dvSQaJPV3xY=",
+        "owner": "jasonsopko",
+        "repo": "electrs",
+        "rev": "0f5104812967fa96001b14b3dbfcb37af542a7f8",
+        "type": "github"
+      },
+      "original": {
+        "owner": "jasonsopko",
+        "ref": "blake2b",
+        "repo": "electrs",
+        "type": "github"
+      }
+    },
     "joinmarket-src": {
       "flake": false,
       "locked": {
@@ -96,6 +113,7 @@
     "root": {
       "inputs": {
         "datum-src": "datum-src",
+        "electrs-blake-src": "electrs-blake-src",
         "joinmarket-src": "joinmarket-src",
         "knots-blake-src": "knots-blake-src",
         "knots-prerdts-src": "knots-prerdts-src",

@@ -6,6 +6,7 @@
   joinmarket,
   bitcoind-knots-prerdts,
   bitcoind-knots-blake,
+  electrs-blake,
    ...
 }:
 let
@@ -110,6 +111,7 @@ in
           23334
           3002
           62601
+          50021
         ]; # ssh, bitcoin, electrs, datum gateway, btc-rpc-explorer, jm orderbook
       };
     };
@@ -241,8 +243,8 @@ in
     };
   };
 
-  systemd.services.electrs = {
-    description = "Electrs Electrum Server";
+  systemd.services.electrs-sha256 = {
+    description = "Electrs Electrum Server (SHA256)";
     after = [
       "bitcoind-bitcoin-sha256.service"
       "network.target"
@@ -253,7 +255,7 @@ in
       User = secrets.username;
       Group = secrets.username;
       WorkingDirectory = "/home/${secrets.username}";
-      ExecStartPre = "${pkgs.bash}/bin/bash -c 'while [ ! -f /home/${secrets.username}/.bitcoin/.cookie ]; do echo \"Waiting for bitcoind cookie...\"; sleep 1; done'"; # custom script to wait for .cookie
+      ExecStartPre = "${pkgs.bash}/bin/bash -c 'while [ ! -f /home/${secrets.username}/.bitcoin-sha256/.cookie ]; do echo \"Waiting for bitcoind cookie...\"; sleep 1; done'"; # custom script to wait for .cookie
       ExecStart = "${pkgs.electrs}/bin/electrs --log-filters=INFO --cookie-file=/home/${secrets.username}/.bitcoin-sha256/.cookie --db-dir=/home/${secrets.username}/electrs_db --electrum-rpc-addr=0.0.0.0:50001 --daemon-rpc-addr=127.0.0.1:8332";
       Restart = "always";
       RestartSec = 60;
@@ -262,6 +264,22 @@ in
       ProtectSystem = "full";
       NoNewPrivileges = true;
       MemoryDenyWriteExecute = true;
+    };
+  };
+
+  systemd.services.electrs-blake2b = {
+    description = "electrs (BLAKE2b)";
+    after = [
+      "bitcoind-bitcoin-blake2b.service"
+      "network.target"
+    ];
+    requires = [ "bitcoind-bitcoin-blake2b.service" ];
+    wantedBy = [ "multi-user.target" ];
+    serviceConfig = {
+      User = secrets.username;
+      Group = secrets.username;
+      ExecStart = "${electrs-blake}/bin/electrs --log-filters=INFO --cookie-file=/home/${secrets.username}/.bitcoin-blake2b/.cookie --db-dir=/home/${secrets.username}/electrs_db_blake2b --electrum-rpc-addr=127.0.0.1:50021 --daemon-rpc-addr=127.0.0.1:18332 --daemon-p2p-addr=127.0.0.1:18333 --monitoring-addr=127.0.0.1:4225";
+      Restart = "on-failure";
     };
   };
 
@@ -293,10 +311,10 @@ in
 
   systemd.services.btc-rpc-explorer = {
     description = "BTC RPC Explorer";
-    after = [ "bitcoind-bitcoin-sha256.service" "network.target" "electrs.service" ];
+    after = [ "bitcoind-bitcoin-sha256.service" "network.target" "electrs-sha256.service" ];
     wantedBy = [ "multi-user.target" ];
     requires = [ "bitcoind-bitcoin-sha256.service" ];
-    wants = [ "electrs.service" ];
+    wants = [ "electrs-sha256.service" ];
 
     serviceConfig = {
       User = secrets.username;

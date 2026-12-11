@@ -25,11 +25,15 @@
       url = "https://test.bitcoinknots.org/~luke-jr/programs/bitcoin/files/bitcoin-knots/29.x/29.4.1.knots20260508/test/rc5/bitcoin-29.4.1.knots20260508rc5-x86_64-linux-gnu.tar.gz";
       flake = false;
     };
+    electrs-blake-src = {
+      url = "github:jasonsopko/electrs/blake2b";
+      flake = false;
+    };
     
   };
 
   outputs =
-    { self, nixpkgs, datum-src, joinmarket-src, old-nixpkgs, knots-prerdts-src, knots-blake-src, ... }@inputs: let
+    { self, nixpkgs, datum-src, joinmarket-src, old-nixpkgs, knots-prerdts-src, knots-blake-src, electrs-blake-src, ... }@inputs: let
       secrets = import ./secrets.nix;
       system = "x86_64-linux";
 
@@ -90,7 +94,28 @@
         '';
       };
 
-      
+
+      oldPkgs = import old-nixpkgs { inherit system; };
+
+      electrs-blake = oldPkgs.rustPlatform.buildRustPackage {
+        pname = "electrs-blake";
+        version = "0.10.10-blake2b";
+        src = electrs-blake-src;
+        cargoLock.lockFile = "${electrs-blake-src}/Cargo.lock";
+        nativeBuildInputs = [
+          oldPkgs.rustPlatform.bindgenHook
+          oldPkgs.pkg-config
+        ];
+        buildInputs = with oldPkgs; [
+          snappy
+          zstd
+          lz4
+          bzip2
+        ];
+        doCheck = false;
+      };
+
+
     in {
       packages = {
         ${system} = {
@@ -101,7 +126,7 @@
       
       nixosConfigurations."${secrets.hostname}" = nixpkgs.lib.nixosSystem {
         pkgs = nixpkgs.legacyPackages.${system};
-        specialArgs = { inherit datum joinmarket bitcoind-knots-prerdts bitcoind-knots-blake; };
+        specialArgs = { inherit datum joinmarket bitcoind-knots-prerdts bitcoind-knots-blake electrs-blake; };
         modules = [
           ./configuration.nix
           ({ config, ... }: {
